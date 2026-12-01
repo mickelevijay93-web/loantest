@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: loan-reminder-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
+      - key: REMINDER_CRON
+        value: 0 9 * * *
